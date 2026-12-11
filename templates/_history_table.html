@@ -1,0 +1,14 @@
+{% if history is defined %}{% set records = history %}{% endif %}
+{% if records %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Tool</th><th>Target</th><th>Summary</th><th>Time</th></tr></thead>
+  <tbody>
+  {% for record in records %}
+  <tr><td>{{ record.tool }}</td><td>{{ record.target }}</td><td>{{ record.summary }}</td><td>{{ record.created_at }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="empty">No results have been recorded yet.</p>
+{% endif %}
+

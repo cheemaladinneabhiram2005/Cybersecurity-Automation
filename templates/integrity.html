@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}File Integrity - CSA{% endblock %}
+{% block content %}
+<h1>File Integrity Hashes</h1>
+<section class="card">
+  <form method="post" enctype="multipart/form-data" class="inline-form">
+    <label>Choose file<input type="file" name="file" required></label>
+    <button type="submit">Generate hashes</button>
+  </form>
+</section>
+{% if result %}
+<section class="card"><h2>Hashes</h2>
+  <dl class="hashes"><dt>MD5</dt><dd>{{ result.md5 }}</dd><dt>SHA-1</dt><dd>{{ result.sha1 }}</dd><dt>SHA-256</dt><dd>{{ result.sha256 }}</dd></dl>
+</section>
+{% endif %}
+{% endblock %}
+

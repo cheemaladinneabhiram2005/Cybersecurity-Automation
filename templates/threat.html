@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Threat Lookup - CSA{% endblock %}
+{% block content %}
+<h1>Threat Indicator Lookup</h1>
+<p class="notice">This is local heuristic enrichment, not a confirmed threat-intelligence verdict.</p>
+<section class="card">
+  <form method="post" class="inline-form">
+    <label>IP, domain, or hash<input name="indicator" value="{{ indicator }}" required></label>
+    <button type="submit">Assess</button>
+  </form>
+</section>
+{% if result %}
+<section class="card"><h2>{{ result.risk }} risk - {{ result.score }}/100</h2>
+  <p><strong>Indicator:</strong> {{ result.indicator }}</p><p><strong>Source:</strong> {{ result.source }}</p>
+  <ul>{% for detail in result.details %}<li>{{ detail }}</li>{% endfor %}</ul>
+</section>{% endif %}
+{% endblock %}
+

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Email Alerts - CSA{% endblock %}
+{% block content %}
+<h1>Email Alerts</h1>
+<section class="card">
+  <form method="post">
+    <label>Recipient<input type="email" name="recipient" required></label>
+    <label>Message<textarea name="message" rows="6" required></textarea></label>
+    <button type="submit">Send alert</button>
+  </form>
+  <p class="notice">Configure SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASSWORD in the environment.</p>
+</section>
+{% endblock %}

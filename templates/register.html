@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register - CSA{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Create account</h1>
+  <form method="post">
+    <label>Username<input name="username" required autocomplete="username"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}
+

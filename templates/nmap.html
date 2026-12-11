@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Nmap Scan - CSA{% endblock %}
+{% block content %}
+<h1>Nmap Scan</h1>
+<p class="notice">Use only on systems you own or are authorized to assess. Nmap must be installed on the host.</p>
+<section class="card">
+  <form method="post" class="inline-form">
+    <label>Target<input name="target" value="{{ target }}" required></label>
+    <label>Profile<select name="scan_type">
+      <option value="quick" {% if scan_type == 'quick' %}selected{% endif %}>Quick discovery</option>
+      <option value="ports" {% if scan_type == 'ports' %}selected{% endif %}>Common ports</option>
+      <option value="service" {% if scan_type == 'service' %}selected{% endif %}>Service detection</option>
+    </select></label>
+    <button type="submit">Run Nmap</button>
+  </form>
+</section>
+{% if result %}
+<section class="card">
+  <h2>Nmap output</h2>
+  {% if not result.available %}<p class="notice">{{ result.output }}</p>{% endif %}
+  {% if result.findings %}<ul>{% for finding in result.findings %}<li><code>{{ finding }}</code></li>{% endfor %}</ul>{% endif %}
+  {% if result.output %}<pre style="white-space:pre-wrap">{{ result.output }}</pre>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

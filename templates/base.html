@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cyber Security Automation{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}">CS<span>A</span></a>
+    <nav>
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('ports') }}">Port Scan</a>
+      <a href="{{ url_for('nmap') }}">Nmap Scan</a>
+      <a href="{{ url_for('vulnerability') }}">Exposure Analysis</a>
+      <a href="{{ url_for('network') }}">Network Discovery</a>
+      <a href="{{ url_for('password') }}">Password Check</a>
+      <a href="{{ url_for('logs') }}">Log Analysis</a>
+      <a href="{{ url_for('integrity') }}">File Integrity</a>
+      <a href="{{ url_for('threat') }}">Threat Lookup</a>
+      <a href="{{ url_for('history') }}">Scan History</a>
+      <a href="{{ url_for('notifications') }}">Notifications</a>
+      <a href="{{ url_for('email_alert') }}">Email Alerts</a>
+      <a href="{{ url_for('billing') }}">Billing</a>
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('admin') }}">Administration</a>
+      <a href="{{ url_for('settings') }}">Settings</a>
+      {% endif %}
+    </nav>
+  </aside>
+  {% endif %}
+  <main class="{% if current_user %}with-sidebar{% else %}auth-main{% endif %}">
+    {% if current_user %}
+    <header class="topbar">
+      <strong>{{ current_user.username }}</strong>
+      <a href="{{ url_for('logout') }}">Sign out</a>
+    </header>
+    {% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
+

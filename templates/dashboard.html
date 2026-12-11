@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - CSA{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+  <section class="dashboard-hero">
+    <div>
+      <p class="eyebrow">CYBER SECURITY AUTOMATION</p>
+      <h1>Security Dashboard</h1>
+      <p>Run authorized checks, review your findings, and keep your security activity in one place.</p>
+    </div>
+    <a class="button hero-button" href="{{ url_for('ports') }}">Start a port check</a>
+  </section>
+  <div class="stats">
+    <article><span>Your checks</span><strong>{{ stats.scans }}</strong></article>
+    <article><span>Tools used</span><strong>{{ stats.tools }}</strong></article>
+  </div>
+  <section class="card">
+    <div class="card-head"><h2>Recent activity</h2><a href="{{ url_for('history') }}">View all</a></div>
+    {% include "_history_table.html" %}
+  </section>
+</div>
+{% endblock %}
+

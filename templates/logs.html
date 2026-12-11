@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Log Analysis - CSA{% endblock %}
+{% block content %}
+<h1>Log Analysis</h1>
+<section class="card">
+  <form method="post" enctype="multipart/form-data">
+    <label>Paste log text<textarea name="log_text" rows="10" placeholder="Paste authentication or application logs">{{ log_text }}</textarea></label>
+    <label>Or upload a text file<input type="file" name="log_file" accept=".txt,.log"></label>
+    <button type="submit">Analyze log</button>
+  </form>
+</section>
+{% if result %}
+<section class="card"><h2>Analysis</h2><p>{{ result.line_count }} lines checked.</p>
+{% if result.findings %}<div class="table-wrap"><table><thead><tr><th>Category</th><th>Line</th></tr></thead><tbody>
+{% for finding in result.findings %}<tr><td>{{ finding.category }}</td><td><code>{{ finding.line }}</code></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No heuristic indicators found.</p>{% endif %}
+</section>{% endif %}
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Port Scan - CSA{% endblock %}
+{% block content %}
+<h1>TCP Port Scan</h1>
+<p class="notice">Use only on systems you own or are authorized to assess.</p>
+<section class="card">
+  <form method="post" class="inline-form" id="port-scan-form" data-stream-url="{{ url_for('port_scan_stream') }}">
+    <label>Target<input name="target" value="{{ target }}" placeholder="192.168.1.10 or hostname" required></label>
+    <label>Ports / range<input name="ports" value="22,80,443" placeholder="22,80,443 or 20-25"></label>
+    <button type="submit">Run scan</button>
+  </form>
+</section>
+<section class="card" id="live-scan-status" aria-live="polite" hidden>
+  <p id="live-scan-message">Preparing scan…</p>
+  <progress id="live-scan-progress" value="0" max="1"></progress>
+</section>
+<section class="card" id="live-scan-results" hidden>
+  <h2>Live results</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Port</th><th>Status</th><th>Service</th></tr></thead>
+    <tbody id="live-scan-rows"></tbody>
+  </table></div>
+</section>
+{% if result %}
+<section class="card"><h2>Results</h2><div class="table-wrap"><table>
+<thead><tr><th>Port</th><th>Status</th><th>Service</th></tr></thead>
+<tbody>{% for item in result %}<tr><td>{{ item.port }}</td><td>{{ "Open" if item.open else "Closed" }}</td><td>{{ item.service }}</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endif %}
+<script src="{{ url_for('static', filename='ports.js') }}" defer></script>
+{% endblock %}
+

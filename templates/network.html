@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Network Discovery - CSA{% endblock %}
+{% block content %}
+<h1>Local Network Discovery</h1>
+<p class="notice">Restricted to private /24 or smaller networks. Probe traffic is limited to TCP port 80.</p>
+<section class="card">
+  <form method="post" class="inline-form">
+    <label>Network CIDR<input name="cidr" value="{{ cidr }}" placeholder="192.168.1.0/24" required></label>
+    <button type="submit">Discover hosts</button>
+  </form>
+</section>
+{% if result is not none %}
+<section class="card"><h2>Discovered hosts</h2>
+{% if result %}<div class="table-wrap"><table><thead><tr><th>Address</th><th>Hostname</th></tr></thead><tbody>
+{% for host in result %}<tr><td>{{ host.address }}</td><td>{{ host.hostname }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No responding hosts detected.</p>{% endif %}</section>
+{% endif %}
+{% endblock %}
+

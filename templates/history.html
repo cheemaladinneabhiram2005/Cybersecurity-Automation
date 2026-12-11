@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Scan History - CSA{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Scan History</h1><a class="button" href="{{ url_for('report') }}">Download PDF report</a></div>
+<section class="card">{% set history = records %}{% include "_history_table.html" %}</section>
+{% endblock %}
+

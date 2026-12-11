@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Notifications - CSA{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+<section class="card">
+{% if records %}
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Title</th><th>Message</th></tr></thead>
+<tbody>{% for record in records %}<tr><td>{{ record.created_at }}</td><td>{{ record.title }}</td><td>{{ record.message }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No notifications.</p>{% endif %}
+</section>
+{% endblock %}

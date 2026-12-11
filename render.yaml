@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cyber-security-automation
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cyber-security-db
+          property: connectionString
+
+databases:
+  - name: cyber-security-db
+    plan: free
